@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Sneaker Brand Landing Page"
+version = "1.0.0"
+id = "artifacts/sneaker-landing"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22680
+
+[services.development]
+run = "pnpm --filter @workspace/sneaker-landing run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/sneaker-landing", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/sneaker-landing/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22680"
+BASE_PATH = "/"
